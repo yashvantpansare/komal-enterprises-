@@ -1,1 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop quality home appliances at Komal Enterprises. Explore kitchen, cooling, cleaning and everyday home appliances.">
+  <meta name="theme-color" content="#f7f7f4">
+  <title>Komal Enterprises | Home Appliances</title>
+  <style>
+    :root {
+      --bg: #f7f7f4; --surface: #fff; --ink: #171916; --muted: #6e746d;
+      --line: #e7e9e3; --accent: #315c4b; --accent-dark: #234536;
+      --soft: #e9efe9; --radius: 18px; --shadow: 0 12px 35px rgba(25,35,27,.07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: auto; }
+    .topbar { background: #1e2822; color: #eaf0eb; text-align: center; padding: 9px 16px; font-size: 12px; letter-spacing: .04em; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(247,247,244,.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.04em; font-size: 19px; }
+    .brand-mark { width: 37px; height: 37px; border-radius: 12px; display: grid; place-items: center; color: white; background: var(--accent); font-size: 17px; }
+    .nav-links { display: flex; align-items: center; gap: 29px; color: #515951; font-size: 13px; font-weight: 600; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta, .btn { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; padding: 13px 20px; background: var(--accent); color: white; font-weight: 700; font-size: 13px; cursor: pointer; transition: .2s ease; }
+    .nav-cta:hover, .btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: white; border-radius: 10px; padding: 9px 12px; cursor: pointer; }
+    .hero { padding: 68px 0 54px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    h1 { max-width: 640px; margin: 18px 0; font-size: clamp(42px, 6vw, 72px); line-height: .99; letter-spacing: -.065em; font-weight: 750; }
+    h1 span { color: var(--accent); }
+    .hero-copy { max-width: 480px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
+    .btn.secondary { background: transparent; color: var(--ink); border: 1px solid #d7dcd5; }
+    .btn.secondary:hover { background: white; }
+    .hero-note { margin-top: 25px; color: var(--muted); font-size: 12px; }
+    .hero-visual { min-height: 420px; border-radius: 28px; background: #e8ece5; position: relative; overflow: hidden; display: grid; place-items: center; }
+    .hero-visual:before { content: ""; position: absolute; width: 340px; height: 340px; border-radius: 50%; background: #d1ddd2; top: 45px; right: 30px; }
+    .appliance-art { position: relative; width: 76%; height: 315px; display: flex; align-items: end; justify-content: center; gap: 15px; }
+    .fridge { width: 38%; height: 90%; border-radius: 16px 16px 9px 9px; background: linear-gradient(90deg,#fdfefd,#dfe5df); box-shadow: 18px 18px 30px rgba(44,61,48,.13); position: relative; }
+    .fridge:before { content:""; position:absolute; top: 50%; left: 0; right:0; height: 2px; background:#d5dcd5; }
+    .fridge:after { content:""; position:absolute; right: 13px; top: 18%; width: 3px; height: 19%; border-radius: 4px; background:#aab6ac; }
+    .washer { width: 40%; height: 64%; border-radius: 15px 15px 8px 8px; background: linear-gradient(135deg,#fff,#dce3df); box-shadow: 14px 16px 25px rgba(44,61,48,.12); position:relative; }
+    .washer:before { content:""; position:absolute; top: 17%; left: 13%; width: 74%; aspect-ratio:1; border-radius:50%; border: 9px solid #aebbb2; background: radial-gradient(circle at 35% 30%,#dcebe4,#7e9b8b 70%); }
+    .washer:after { content:""; position:absolute; top: 7%; left: 14%; width: 35%; height: 3px; background:#bdc8bf; border-radius:4px; }
+    .visual-label { position:absolute; left:25px; bottom:22px; color:#536357; font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:800; }
+    .trust-row { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:22px 0; gap:20px; }
+    .trust-item { display:flex; align-items:center; justify-content:center; gap:12px; color:#4f5a51; font-size:12px; font-weight:650; }
+    .trust-icon { width:34px; height:34px; border-radius:50%; background:var(--soft); color:var(--accent); display:grid; place-items:center; font-size:15px; }
+    section { padding: 78px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:28px; }
+    .section-head h2 { margin:10px 0 0; font-size:clamp(29px,4vw,42px); letter-spacing:-.055em; }
+    .section-head p { color:var(--muted); max-width:390px; font-size:13px; line-height:1.7; margin:0; }
+    .category-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .category { text-align:left; padding:20px; min-height:148px; border:1px solid var(--line); background:white; border-radius:var(--radius); cursor:pointer; transition:.2s; }
+    .category:hover, .category.active { border-color:#9cb2a1; background:#f0f4ef; transform:translateY(-2px); }
+    .category-icon { font-size:26px; display:block; margin-bottom:22px; }
+    .category strong { display:block; font-size:14px; }
+    .category small { display:block; margin-top:5px; color:var(--muted); font-size:11px; }
+    .products-section { background:#f0f2ed; }
+    .product-tools { display:flex; justify-content:space-between; gap:14px; margin-bottom:22px; flex-wrap:wrap; }
+    .search { width:min(340px,100%); border:1px solid #dfe3dc; background:white; border-radius:999px; padding:13px 17px; outline:none; font-size:13px; }
+    .search:focus { border-color:var(--accent); }
+    .filter-label { color:var(--muted); font-size:12px; align-self:center; }
+    .product-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:17px; }
+    .product-card { background:white; border:1px solid #e7eae4; border-radius:17px; overflow:hidden; transition:.2s; }
+    .product-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+    .product-image { height:175px; display:grid; place-items:center; background:#f5f6f2; font-size:65px; position:relative; }
+    .product-tag { position:absolute; top:12px; left:12px; background:#e6eee7; color:var(--accent); padding:6px 9px; border-radius:99px; font-size:9px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
+    .product-info { padding:16px; }
+    .product-info h3 { font-size:14px; margin:0 0 7px; }
+    .product-info p { color:var(--muted); font-size:11px; line-height:1.55; min-height:34px; margin:0 0 15px; }
+    .product-bottom { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .price-note { color:#788078; font-size:10px; }
+    .enquire { border:0; border-radius:99px; padding:9px 12px; background:var(--accent); color:white; font-size:10px; font-weight:750; cursor:pointer; }
+    .empty { display:none; padding:35px; text-align:center; color:var(--muted); grid-column:1/-1; }
+    .offer { background:#203b2e; color:white; border-radius:24px; padding:38px 42px; display:flex; justify-content:space-between; align-items:center; gap:25px; }
+    .offer h2 { font-size:clamp(26px,4vw,38px); letter-spacing:-.05em; margin:9px 0; }
+    .offer p { color:#d0ddd3; font-size:13px; line-height:1.7; max-width:540px; margin:0; }
+    .offer .btn { background:#e4ede4; color:#203b2e; white-space:nowrap; }
+    .about-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:55px; align-items:start; }
+    .about-mark { min-height:260px; border-radius:24px; background:#e7ede6; display:grid; place-items:center; color:var(--accent); font-size:74px; font-weight:800; letter-spacing:-.08em; }
+    .about-copy h2 { font-size:40px; letter-spacing:-.06em; margin:10px 0 17px; }
+    .about-copy p { color:var(--muted); font-size:14px; line-height:1.9; }
+    .contact-section { background:#eff2ed; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:45px; }
+    .contact-grid h2 { font-size:42px; letter-spacing:-.06em; margin:10px 0 16px; }
+    .contact-grid p { color:var(--muted); line-height:1.8; font-size:14px; }
+    .contact-card { background:white; border:1px solid var(--line); border-radius:20px; padding:25px; }
+    .contact-line { padding:13px 0; border-bottom:1px solid var(--line); font-size:13px; }
+    .contact-line:last-child { border:0; }
+    .contact-line span { display:block; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.1em; margin-bottom:5px; }
+    footer { background:#18221c; color:#e8eee9; padding:28px 0; }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+    footer p { margin:0; color:#aebbb1; font-size:11px; }
+    .wa-float { position:fixed; right:20px; bottom:20px; z-index:30; border-radius:999px; background:#1eaa61; color:white; padding:14px 18px; box-shadow:0 8px 24px rgba(0,0,0,.17); font-size:12px; font-weight:800; }
+    @media(max-width:900px) { .hero-grid{gap:25px}.product-grid{grid-template-columns:repeat(2,1fr)}.category-grid{grid-template-columns:repeat(2,1fr)}.hero-visual{min-height:350px}.about-grid{gap:30px} }
+    @media(max-width:650px) {
+      .container{width:min(100% - 30px,1160px)} .nav{min-height:66px}.menu-btn{display:block}
+      .nav-links{display:none; position:absolute; top:66px; left:0; right:0; padding:18px 22px; background:var(--bg); border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:18px}
+      .nav-links.open{display:flex}.nav-cta{display:none}
+      .hero{padding:45px 0 35px}.hero-grid{grid-template-columns:1fr}.hero-visual{min-height:300px}.appliance-art{height:245px}
+      h1{font-size:48px}.hero-copy{font-size:14px}.trust-row{grid-template-columns:1fr;gap:13px;padding:18px 0}.trust-item{justify-content:flex-start}
+      section{padding:55px 0}.section-head{display:block}.section-head p{margin-top:12px}
+      .category-grid{gap:10px}.category{min-height:125px;padding:15px}.category-icon{margin-bottom:13px}
+      .product-grid{gap:11px}.product-image{height:130px;font-size:48px}.product-info{padding:12px}.product-info h3{font-size:12px}
+      .product-info p{font-size:10px;min-height:46px}.product-bottom{align-items:flex-start;flex-direction:column}
+      .offer{padding:27px 23px;display:block}.offer .btn{margin-top:20px}
+      .about-grid,.contact-grid{grid-template-columns:1fr}.about-mark{min-height:180px}.about-copy h2,.contact-grid h2{font-size:34px}
+      .wa-float{right:13px;bottom:13px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">KOMAL ENTERPRISES · HOME APPLIANCES FOR EVERYDAY LIVING</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home"><span class="brand-mark">K</span><span>KOMAL<br><small style="font-size:9px;letter-spacing:.2em;color:#758076">ENTERPRISES</small></span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#categories">Categories</a><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Get in touch ↗</a>
+    </div>
+  </header>
 
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">A better home starts here</div>
+          <h1>Everyday living,<br><span>made better.</span></h1>
+          <p class="hero-copy">Discover practical home appliances for your everyday needs. Explore our range and contact Komal Enterprises for product enquiries and assistance.</p>
+          <div class="hero-actions"><a class="btn" href="#products">Explore products ↗</a><a class="btn secondary" href="#about">Know our store</a></div>
+          <div class="hero-note">Thoughtful choices for a more comfortable home.</div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of home appliances">
+          <div class="appliance-art"><div class="fridge"></div><div class="washer"></div></div>
+          <div class="visual-label">Comfort · Convenience · Everyday</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container trust-row">
+      <div class="trust-item"><span class="trust-icon">✓</span>Helpful product guidance</div>
+      <div class="trust-item"><span class="trust-icon">⌂</span>Appliances for every home</div>
+      <div class="trust-item"><span class="trust-icon">↗</span>Easy enquiry on WhatsApp</div>
+    </div>
+
+    <section id="categories">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">Browse by category</div><h2>Find what your home needs.</h2></div><p>Choose a category to explore sample products. Contact us to confirm availability, specifications and pricing.</p></div>
+        <div class="category-grid">
+          <button class="category active" data-filter="all"><span class="category-icon">✳</span><strong>All appliances</strong><small>Explore everything</small></button>
+          <button class="category" data-filter="kitchen"><span class="category-icon">♨</span><strong>Kitchen</strong><small>Make cooking easier</small></button>
+          <button class="category" data-filter="cooling"><span class="category-icon">❄</span><strong>Cooling</strong><small>Stay comfortable</small></button>
+          <button class="category" data-filter="cleaning"><span class="category-icon">◉</span><strong>Cleaning</strong><small>Keep things fresh</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">Our collection</div><h2>Popular home appliances.</h2></div><p>These are example listings to help launch your catalogue. Replace them with the products you actually stock.</p></div>
+        <div class="product-tools"><input class="search" id="searchInput" type="search" placeholder="Search appliances..." aria-label="Search appliances"><span class="filter-label" id="resultCount">Showing all products</span></div>
+        <div class="product-grid" id="productGrid">
+          <article class="product-card" data-category="kitchen" data-name="mixer grinder">
+            <div class="product-image"><span class="product-tag">Kitchen</span>🥣</div><div class="product-info"><h3>Mixer Grinder</h3><p>Everyday blending and grinding convenience.</p><div class="product-bottom"><span class="price-note">Price on enquiry</span><button class="enquire" data-product="Mixer Grinder">Enquire ↗</button></div></div>
+          </article>
+          <article class="product-card" data-category="kitchen" data-name="microwave oven">
+            <div class="product-image"><span class="product-tag">Kitchen</span>🍲</div><div class="product-info"><h3>Microwave Oven</h3><p>Convenient heating and cooking for busy days.</p><div class="product-bottom"><span class="price-note">Price on enquiry</span><button class="enquire" data-product="Microwave Oven">Enquire ↗</button></div></div>
+          </article>
+          <article class="product-card" data-category="cooling" data-name="refrigerator">
+            <div class="product-image"><span class="product-tag">Cooling</span>🧊</div><div class="product-info"><h3>Refrigerator</h3><p>Freshness and storage for your household.</p><div class="product-bottom"><span class="price-note">Price on enquiry</span><button class="enquire" data-product="Refrigerator">Enquire ↗</button></div></div>
+          </article>
+          <article class="product-card" data-category="cooling" data-name="air conditioner">
+            <div class="product-image"><span class="product-tag">Cooling</span>❄️</div><div class="product-info"><h3>Air Conditioner</h3><p>Cooling options for comfortable indoor spaces.</p><div class="product-bottom"><span class="price-note">Price on enquiry</span><button class="enquire" data-product="Air Conditioner">Enquire ↗</button></div></div>
+          </article>
+          <article class="product-card" data-category="cleaning" data-name="washing machine">
+            <div class="product-image"><span class="product-tag">Cleaning</span>🫧</div><div class="product-info"><h3>Washing Machine</h3><p>Make laundry day simpler and more convenient.</p><div class="product-bottom"><span class="price-note">Price on enquiry</span><button class="enquire" data-product="Washing Machine">Enquire ↗</button></div></div>
+          </article>
+          <article class="product-card" data-category="cleaning" data-name="vacuum cleaner">
+            <div class="product-image"><span class="product-tag">Cleaning</span>🧹</div><div class="product-info"><h3>Vacuum Cleaner</h3><p>Useful cleaning solutions for everyday spaces.</p><div class="product-bottom"><span class="price-note">Price on enquiry</span><button class="enquire" data-product="Vacuum Cleaner">Enquire ↗</button></div></div>
+          </article>
+          <article class="product-card" data-category="kitchen" data-name="electric kettle">
+            <div class="product-image"><span class="product-tag">Kitchen</span>🫖</div><div class="product-info"><h3>Electric Kettle</h3><p>Quick hot water for tea and daily routines.</p><div class="product-bottom"><span class="price-note">Price on enquiry</span><button class="enquire" data-product="Electric Kettle">Enquire ↗</button></div></div>
+          </article>
+          <article class="product-card" data-category="kitchen" data-name="induction cooktop">
+            <div class="product-image"><span class="product-tag">Kitchen</span>🍳</div><div class="product-info"><h3>Induction Cooktop</h3><p>A compact cooking option for modern kitchens.</p><div class="product-bottom"><span class="price-note">Price on enquiry</span><button class="enquire" data-product="Induction Cooktop">Enquire ↗</button></div></div>
+          </article>
+          <div class="empty" id="emptyState">No matching products found. Try another search.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container"><div class="offer"><div><div class="eyebrow" style="color:#c5d8c9">Need help choosing?</div><h2>Let’s find the right appliance for you.</h2><p>Tell us what you are looking for. Our team can help with product enquiries, availability and details.</p></div><a class="btn" href="#contact">Contact Komal Enterprises ↗</a></div></div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-mark">K<span style="font-size:20px;align-self:end;margin-bottom:42px">E</span></div>
+        <div class="about-copy"><div class="eyebrow">About Komal Enterprises</div><h2>Making everyday choices simpler.</h2><p>Komal Enterprises is a home-appliances retail business serving customers in India. We aim to make it easier to explore useful appliances for your home and get the information you need before making a purchase.</p><p>Speak with us for product details, current availability and pricing. We look forward to assisting you.</p></div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container contact-grid">
+        <div><div class="eyebrow">We’re here to help</div><h2>Have a product in mind?</h2><p>Contact Komal Enterprises for enquiries about home appliances, product availability and pricing. Call, email or message us on WhatsApp — we’ll be happy to help.</p><a class="btn" id="contactWhatsApp" href="#" target="_blank" rel="noopener">Chat on WhatsApp ↗</a></div>
+        <div class="contact-card">
+          <div class="contact-line"><span>Business name</span><strong>Komal Enterprises</strong></div>
+          <div class="contact-line"><span>Business category</span><strong>Home Appliances Retail</strong></div>
+          <div class="contact-line"><span>Location</span><strong>Row Houses No. 2, Lemon City, Tisgaon, Waluj, Dist. Chhatrapati Sambhajinagar, Maharashtra - 431001</strong></div>
+          <div class="contact-line"><span>Phone / WhatsApp</span><strong><a href="tel:+916381850190">6381850190</a></strong></div>
+          <div class="contact-line"><span>Email</span><strong><a href="mailto:komalenterprises543@gmail.com">komalenterprises543@gmail.com</a></strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">K</span>KOMAL ENTERPRISES</a><p>© <span id="year"></span> Komal Enterprises. All rights reserved.</p><p>Home appliances · Waluj, Maharashtra</p></div></footer>
+  <a class="wa-float" id="floatingWhatsApp" href="#" target="_blank" rel="noopener">WhatsApp ↗</a>
+
+  <script>
+    /*
+      IMPORTANT: Before publishing, replace the placeholder below with your
+      WhatsApp number in international format, digits only.
+      Example for India: 919876543210 (no +, spaces or hyphens).
+    */
+    const WHATSAPP_NUMBER = "916381850190";
+
+    function whatsappLink(message) {
+      const numberIsSet = /^\d{10,15}$/.test(WHATSAPP_NUMBER);
+      if (!numberIsSet) {
+        alert("Please add your business WhatsApp number in index.html first. Find WHATSAPP_NUMBER near the bottom of the file.");
+        return "#contact";
+      }
+      return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+    }
+
+    document.querySelectorAll(".enquire").forEach(button => {
+      button.addEventListener("click", () => {
+        const product = button.dataset.product;
+        const url = whatsappLink("Hello Komal Enterprises, I would like to enquire about " + product + ". Please share details and pricing.");
+        if (url !== "#contact") window.open(url, "_blank", "noopener");
+      });
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    const cards = [...document.querySelectorAll(".product-card")];
+    const categories = [...document.querySelectorAll(".category")];
+    const emptyState = document.getElementById("emptyState");
+    const resultCount = document.getElementById("resultCount");
+    let activeCategory = "all";
+
+    function filterProducts() {
+      const term = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const categoryMatch = activeCategory === "all" || card.dataset.category === activeCategory;
+        const searchMatch = card.dataset.name.includes(term);
+        const show = categoryMatch && searchMatch;
+        card.style.display = show ? "" : "none";
+        if (show) visible++;
+      });
+      emptyState.style.display = visible ? "none" : "block";
+      resultCount.textContent = `Showing ${visible} product${visible === 1 ? "" : "s"}`;
+    }
+
+    categories.forEach(button => {
+      button.addEventListener("click", () => {
+        categories.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        activeCategory = button.dataset.filter;
+        filterProducts();
+        document.getElementById("products").scrollIntoView({behavior:"smooth"});
+      });
+    });
+    searchInput.addEventListener("input", filterProducts);
+
+    const waMessage = "Hello Komal Enterprises, I would like to know more about your home appliances.";
+    ["contactWhatsApp", "floatingWhatsApp"].forEach(id => {
+      document.getElementById(id).href = whatsappLink(waMessage);
+    });
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "☰";
+    }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+    filterProducts();
+  </script>
+</body>
+</html>
